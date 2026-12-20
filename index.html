@@ -69,8 +69,8 @@ p{margin:0}
 .brand b span{color:var(--primary)}
 .brand .ar{font-size:1rem;color:var(--muted);line-height:1}
 .seg{display:inline-flex;background:var(--surface-2);border-radius:999px;padding:3px}
-.seg button{all:unset;cursor:pointer;padding:5px 12px;border-radius:999px;font-size:.85rem;font-weight:600;color:var(--muted)}
-.seg button[aria-pressed="true"],.seg button[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.seg button,.seg a{all:unset;cursor:pointer;padding:5px 12px;border-radius:999px;font-size:.85rem;font-weight:600;color:var(--muted)}
+.seg button[aria-pressed="true"],.seg button[aria-selected="true"],.seg a[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
 
 .shell{max-width:1180px;margin:0 auto;padding-inline:16px;padding-block:22px 60px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:24px}
 @media (max-width:860px){.shell{grid-template-columns:1fr}}
@@ -587,7 +587,7 @@ svg.fbd text{font-family:var(--sans);font-size:15px}
 <body>
 <div class="bar"><div class="in">
   <div class="brand"><b>Sabab<span>.</span></b><span class="ar">سبب</span><span class="muted" style="font-size:.85rem" id="tagline"></span></div>
-  <div class="seg views" role="group" aria-label="Sections"><button id="vHome" aria-pressed="true"></button><button id="vStudent" aria-pressed="false"></button><button id="vBeyond" aria-pressed="false"></button><button id="vShop" aria-pressed="false"></button><button id="vVoices" aria-pressed="false"></button><button id="vTeacher" aria-pressed="false"></button></div>
+  <div class="seg views" role="group" aria-label="Sections"><a id="vHome" data-nav href="./" aria-pressed="true"></a><a id="vStudent" data-nav href="?p=grades" aria-pressed="false"></a><a id="vBeyond" data-nav href="?p=beyond" aria-pressed="false"></a><a id="vShop" data-nav href="?p=shop" aria-pressed="false"></a><button id="vVoices" aria-pressed="false"></button><a id="vTeacher" data-nav href="?p=teacher" aria-pressed="false"></a></div>
   <button class="sbtn" id="vSearch" aria-label="Search"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span id="vSearchL">Search</span></button>
   <div class="seg" role="group" aria-label="Language"><button id="lEN" aria-pressed="true">EN</button><button id="lFR" aria-pressed="false">FR</button></div>
 </div></div>
@@ -732,7 +732,7 @@ function betaDecorate(){
     else{el.classList.add("is-locked");el.insertAdjacentHTML("beforeend",`<span class="lockchip">${chip}</span>`);}});
   document.querySelectorAll("[data-tg]").forEach(el=>{if(betaLockedLesson(el.dataset.tg))el.classList.add("is-locked");});
   document.querySelectorAll("[data-explore]").forEach(el=>{if(betaLockedExplore(el.dataset.explore)&&!el.classList.contains("is-locked")){el.classList.add("is-locked");el.insertAdjacentHTML("afterend",`<span class="lockchip">${L({en:"Coming soon",fr:"Bientôt"})}</span>`);}});
-  const d=document.getElementById("demoNote"); if(d){d.innerHTML=esc(L({en:"Pilot version. Your answers are saved only on this device. Visits are counted anonymously, without cookies.",fr:"Version pilote. Tes réponses sont enregistrées uniquement sur cet appareil. Les visites sont comptées anonymement, sans cookies."}))+` · <a href="#" id="credLink" style="color:inherit;text-decoration:underline">${L({en:"Credits and licences",fr:"Crédits et licences"})}</a> · <a href="#" id="aboutLink" style="color:inherit;text-decoration:underline">${L({en:"About the founder",fr:"À propos de la fondatrice"})}</a>`;$("#credLink").onclick=e=>{e.preventDefault();openCredits();};$("#aboutLink").onclick=e=>{e.preventDefault();go("about");};}
+  const d=document.getElementById("demoNote"); if(d){d.innerHTML=esc(L({en:"Pilot version. Your answers are saved only on this device. Visits are counted anonymously, without cookies.",fr:"Version pilote. Tes réponses sont enregistrées uniquement sur cet appareil. Les visites sont comptées anonymement, sans cookies."}))+` · <a href="#" id="credLink" style="color:inherit;text-decoration:underline">${L({en:"Credits and licences",fr:"Crédits et licences"})}</a> · <a href="?p=about" data-nav id="aboutLink" style="color:inherit;text-decoration:underline">${L({en:"About the founder",fr:"À propos de la fondatrice"})}</a>`;$("#credLink").onclick=e=>{e.preventDefault();openCredits();};$("#aboutLink").onclick=e=>{e.preventDefault();go("about");};}
 }
 function go(v){if(BETA.on&&v==="voices"){waitlistModal("voices");return;}S.view=v;save();render();window.scrollTo({top:0,behavior:"smooth"});}
 $("#vHome").onclick=()=>go("home");
@@ -1548,7 +1548,7 @@ function roadmapHTML(tx){
     <h2 id="rmH">${tx("How every Sabab lesson works","Comment fonctionne chaque leçon Sabab")}</h2>
     <p class="muted" style="margin:0 0 6px;max-width:62ch">${tx("Six stops, the same in every lesson. You start from something real and end by explaining the law in your own words.","Six étapes, les mêmes dans chaque leçon. Tu pars de quelque chose de réel et tu finis par expliquer la loi avec tes propres mots.")}</p>
     <div class="rm-wrap">${svg}</div>${list}
-    <div class="row" style="margin-top:12px"><button class="btn" id="rmTry">${tx("See it in a real lesson","Le voir dans une vraie leçon")} →</button></div>
+    <div class="row" style="margin-top:12px"><a class="btn" id="rmTry" data-nav href="?p=student&l=${BETA.on?"L3":"L1"}&s=0">${tx("See it in a real lesson","Le voir dans une vraie leçon")} →</a></div>
   </section>`;
 }
 function renderHome(){
@@ -1574,17 +1574,17 @@ function renderHome(){
     <h1>${tx("Don't just memorise the law. Find its","Ne mémorise pas seulement la loi. Trouve sa")} <span class="why">${tx("reason.","raison.")}</span></h1>
     <span class="ar-tag">لا تحفظ القانون فقط. اكتشف سببه.</span>
     <p class="lede">${tx("Sabab (سبب) means \"the reason\". Every lesson starts with a real question, lets you build the law from your own data, and ends with a question physics alone cannot answer.","Sabab (سبب) veut dire « la raison ». Chaque leçon part d'une vraie question, te fait construire la loi à partir de tes propres données, et se termine par une question à laquelle la physique seule ne peut pas répondre.")}</p>
-    <div class="row"><button class="btn" id="hTry">${tx("Try a free lesson","Essayer une leçon gratuite")} →</button><button class="btn ghost" id="hPio">${tx("Become a pioneer","Deviens pionnier")}</button></div>
+    <div class="row"><a class="btn" id="hTry" data-nav href="?p=student&l=${BETA.on?"L3":"L1"}&s=0">${tx("Try a free lesson","Essayer une leçon gratuite")} →</a><button class="btn ghost" id="hPio">${tx("Become a pioneer","Deviens pionnier")}</button></div>
   </div>${photo(PHOTO_DISCUSS,"",tx("Four secondary students discussing a physics question around a table with a lever and a pulley","Quatre élèves du secondaire discutent d'une question de physique autour d'une table, avec un levier et une poulie"))}</section>
   ${roadmapHTML(tx)}
   <section class="sec">
     <span class="kicker">${tx("What's inside","Ce que vous trouverez")}</span>
     <h2>${tx("Everything in one place","Tout au même endroit")}</h2>
     <div class="inside">
-      <button class="tile" data-go="grades">${photo(PHOTO_THINK,"sm","")}<b>${tx("Inquiry lessons","Leçons d'investigation")}</b><small class="muted">${tx("Hook, question, investigate, model, make, reflect. Aligned with CRDP chapters.","Accroche, question, enquête, modèle, fabrication, réflexion. Alignées sur le CRDP.")}</small><span class="go">${tx("Try Newton's laws","Essayer les lois de Newton")} →</span></button>
-      <button class="tile" data-go="lab">${photo(PHOTO_LAB,"sm","")}<b>${tx("Arduino & STEAM labs","Labos Arduino et STEAM")}</b><small class="muted">${tx("Measure real motion with a low-cost sensor, or save an egg passenger with recycled materials.","Mesurer un vrai mouvement avec un capteur bon marché, ou sauver un passager-œuf avec des matériaux recyclés.")}</small><span class="go">${tx("Open the lab","Ouvrir le labo")} →</span></button>
+      <a class="tile" data-go="grades" data-nav href="?p=grades">${photo(PHOTO_THINK,"sm","")}<b>${tx("Inquiry lessons","Leçons d'investigation")}</b><small class="muted">${tx("Hook, question, investigate, model, make, reflect. Aligned with CRDP chapters.","Accroche, question, enquête, modèle, fabrication, réflexion. Alignées sur le CRDP.")}</small><span class="go">${tx("Try Newton's laws","Essayer les lois de Newton")} →</span></a>
+      <a class="tile" data-go="lab" data-nav href="?p=student&l=L3&s=4">${photo(PHOTO_LAB,"sm","")}<b>${tx("Arduino & STEAM labs","Labos Arduino et STEAM")}</b><small class="muted">${tx("Measure real motion with a low-cost sensor, or save an egg passenger with recycled materials.","Mesurer un vrai mouvement avec un capteur bon marché, ou sauver un passager-œuf avec des matériaux recyclés.")}</small><span class="go">${tx("Open the lab","Ouvrir le labo")} →</span></a>
       <button class="tile" data-go="voices">${photo(PHOTO_VOICES,"sm","")}<b>${tx("Student Voices","Voix des élèves")}</b><small class="muted">${tx("Students publish their stories, case studies and answers to the big questions. Everyone can read, react and comment for free.","Les élèves publient leurs récits, études de cas et réponses aux grandes questions. Chacun peut lire, réagir et commenter gratuitement.")}</small><span class="go">${tx("Read and join in","Lire et participer")} →</span></button>
-      <button class="tile" data-go="teacher">${photo(PHOTO_TEACHER,"sm","")}<b>${tx("For teachers & schools","Enseignants et écoles")}</b><small class="muted">${tx("Lesson plans, rubrics, facilitation tips and school licences.","Plans de leçon, grilles, conseils d'animation et licences école.")}</small><span class="go">${tx("See the teacher guide","Voir le guide")} →</span></button>
+      <a class="tile" data-go="teacher" data-nav href="?p=teacher">${photo(PHOTO_TEACHER,"sm","")}<b>${tx("For teachers & schools","Enseignants et écoles")}</b><small class="muted">${tx("Lesson plans, rubrics, facilitation tips and school licences.","Plans de leçon, grilles, conseils d'animation et licences école.")}</small><span class="go">${tx("See the teacher guide","Voir le guide")} →</span></a>
     </div>
   </section>
   <section class="sec">
@@ -1601,7 +1601,7 @@ function renderHome(){
       <h3>Zeina Fakhri</h3>
       <p class="muted dtitle">${tx("Founder and director of Sabab","Fondatrice et directrice de Sabab")}<br>${tx("PhD candidate","Doctorante")} · <b>Université Laval</b> (Canada) ${tx("and","et")} <b>${tx("Lebanese University","Université libanaise")}</b></p>
       <blockquote>${tx("“My wish is simple: that students see physics differently, think more deeply, and connect it to their own lives.”","« Mon souhait est simple : que les élèves voient la physique autrement, pensent plus profondément, et la relient à leur propre vie. »")}</blockquote>
-      <button class="linkbtn" id="hAbout">${tx("More about me","En savoir plus")} →</button>
+      <a class="linkbtn" id="hAbout" data-nav href="?p=about">${tx("More about me","En savoir plus")} →</a>
     </div></div>
   </section>
   ${waitlistHTML(tx)}`;
@@ -1687,7 +1687,7 @@ function renderAbout(){
 
   <section class="abcta">
     <div><h2>${tx("See it in a real lesson","Voyez-le dans une vraie leçon")}</h2><p>${tx("Try Sabab with your class, or join the teacher pilot.","Essayez Sabab avec votre classe, ou rejoignez le pilote enseignants.")}</p></div>
-    <div class="row"><button class="btn" id="abTry">${tx("Try a free lesson","Essayer une leçon gratuite")} →</button><button class="btn ghost" id="abPilot">${tx("Join the teacher pilot","Rejoindre le pilote enseignants")}</button></div>
+    <div class="row"><a class="btn" id="abTry" data-nav href="?p=student&l=${BETA.on?"L3":"L1"}&s=0">${tx("Try a free lesson","Essayer une leçon gratuite")} →</a><button class="btn ghost" id="abPilot">${tx("Join the teacher pilot","Rejoindre le pilote enseignants")}</button></div>
   </section>`;
   $("#abTry").onclick=()=>{gcEvent("about/try");openLesson(BETA.on?"L3":"L1",0);};
   $("#abPilot").onclick=()=>{gcEvent("about/pilot");goWaitlist();};
@@ -5973,12 +5973,16 @@ function renderGlossary(){
 }
 document.addEventListener("keydown",e=>{if(e.key==="/"&&!searchEl&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||"")&&!(document.activeElement&&document.activeElement.isContentEditable)){e.preventDefault();openSearch();}});
 (function(){const b=document.getElementById("vSearch");if(b)b.onclick=()=>openSearch();})();
-(function(){try{const q=new URLSearchParams(location.search),p=q.get("p");if(!p)return;
+applyQuery(location.search)&&save();
+function applyQuery(qs){try{const q=new URLSearchParams(qs),p=q.get("p");if(!p)return false;
   const OK=["home","grades","glossary","unit","skill","shop","voices","teacher","beyond","thinkers","story","explore","about","student"];if(!OK.includes(p))return;
   if(p==="voices"&&BETA.on)return;
   const l=q.get("l");if(p==="student"&&l&&l!==S.lesson){if(betaLockedLesson(l)||!(l==="L3"||LESSONS[l]))return;S.prog=S.prog||{};S.prog[S.lesson||"L3"]={step:S.step,done:S.done};const pr=S.prog[l]||{step:0,done:[]};S.lesson=l;S.step=pr.step;S.done=pr.done.slice();}
   S.view=p;if(q.has("s")){const s=parseInt(q.get("s"),10);if(s>=0&&s<=5)S.step=s;}
-  if(q.get("t"))S.tLesson=q.get("t");if(q.get("x"))S.explore=q.get("x");if(q.get("id"))S.storyId=q.get("id");save();}catch(e){}})();
+  if(q.get("t"))S.tLesson=q.get("t");if(q.get("x"))S.explore=q.get("x");if(q.get("id"))S.storyId=q.get("id");return true;}catch(e){return false;}}
+document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[data-nav]");if(!a)return;e.stopPropagation();if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;e.preventDefault();
+  const h=a.getAttribute("href")||"",qs=h.includes("?")?h.slice(h.indexOf("?")):"";if(a.id)gcEvent("link/"+a.id);
+  if(!qs||!applyQuery(qs))S.view="home";save();render();window.scrollTo({top:0,behavior:"smooth"});},true);
 
 render();
 })();

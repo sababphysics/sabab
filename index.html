@@ -351,6 +351,46 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 @media (max-width:900px){.rmap .rm-wrap{display:none}.rm-list{display:block}}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .rmap .rm-wrap{--rm-road:#3B4763}}
 :root[data-theme="dark"] .rmap .rm-wrap{--rm-road:#3B4763}
+.wtl{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;position:relative}
+.wtl::before{content:"";position:absolute;left:8%;right:8%;top:42px;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--primary-soft),var(--primary) 60%,#E23B2E)}
+.wtl li{position:relative;text-align:center;display:grid;justify-items:center;gap:6px;align-content:start}
+.wtl .wdot{width:88px;height:88px;border-radius:50%;background:var(--surface);border:6px solid var(--primary);display:grid;place-items:center;font-weight:800;font-size:1.3rem;color:var(--primary);position:relative;z-index:1}
+.wtl li.now .wdot{background:#E23B2E;border-color:#E23B2E;color:#fff}
+.wtl .cty{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800;margin-top:6px}
+.wtl li.now .chip{background:var(--bad-soft);color:var(--bad)}
+.wtl h3{margin:4px 0 0;font-size:1.08rem;line-height:1.3;max-width:28ch}
+.wtl .src{font-size:.85rem}.wtl .src a{color:var(--primary)}
+.wend{margin:26px 0 0;background:#14203A;color:#fff;border-radius:16px;padding:18px 22px;display:flex;gap:14px;align-items:center;font-size:1.05rem}
+.wend b{color:#F2C14E}.wend>span:first-child{font-size:1.6rem}
+@media (max-width:760px){.wtl{grid-template-columns:1fr;gap:18px;padding-left:0}.wtl::before{left:43px;right:auto;top:20px;bottom:20px;width:6px;height:auto;background:linear-gradient(180deg,var(--primary-soft),var(--primary) 60%,#E23B2E)}.wtl li{grid-template-columns:92px 1fr;text-align:left;justify-items:start;column-gap:14px}.wtl .wdot{grid-row:1/6;width:84px;height:84px;font-size:1.15rem}.wtl .cty{margin-top:0}}
+.dirband{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:28px 32px;display:flex;gap:32px;align-items:center;margin-top:10px}
+.dirband img{width:200px;height:200px;border-radius:50%;object-fit:cover;border:5px solid var(--primary-soft);flex:none}
+.dirband h3{margin:0;font-size:1.6rem}.dirband .dtitle{margin:6px 0 12px;line-height:1.5}.dirband .dtitle b{color:var(--ink);font-weight:600}
+.dirband blockquote{margin:0 0 12px;font-size:1.12rem;line-height:1.5}
+@media (max-width:700px){.dirband{flex-direction:column;align-items:flex-start;padding:22px;gap:16px}.dirband img{width:140px;height:140px}}
+.abhero{display:grid;grid-template-columns:240px 1fr;gap:40px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:34px;margin-top:10px}
+.abhero>img{width:240px;height:240px;border-radius:50%;object-fit:cover;border:6px solid var(--primary-soft)}
+.abhero h1{margin:0}.abrole{margin:6px 0 18px;line-height:1.5}.abrole b{color:var(--ink);font-weight:600}
+.abstory{border-left:4px solid var(--primary);padding:2px 0 2px 18px;font-size:1.08rem;line-height:1.65;margin:0 0 18px}
+.abstory i{color:var(--primary)}
+.abstats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px}
+.abstats>div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px}.abstats b{display:block;font-size:1.9rem;color:var(--primary)}.abstats span{color:var(--muted);font-size:.9rem}
+.ab2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ab2 .card{display:block}.ab2 .card h3{margin:6px 0 8px;line-height:1.35}.ab2 .card p{margin:0}
+.abuni{font-size:.75rem;letter-spacing:.12em;font-weight:800;color:var(--primary);text-transform:uppercase}
+.abfig{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}.abfig img{width:100%;display:block;object-fit:cover}.abfig figcaption{padding:10px 14px;font-size:.85rem;color:var(--muted)}
+.abexam{display:flex;gap:14px;align-items:center;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}.abexam img{width:96px;height:96px;border-radius:12px;object-fit:cover;object-position:center 30%;flex:none}.abexam div{display:grid;gap:2px}
+.abok{justify-self:start;font-size:.75rem;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--good-soft);color:var(--good)}
+.abtalks{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;align-items:start}
+.abtl{list-style:none;margin:0;padding:6px 22px;background:var(--surface);border:1px solid var(--line);border-radius:16px}
+.abtl li{display:grid;grid-template-columns:84px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}.abtl li:last-child{border:0}
+.abtl .yr{font-weight:800;color:var(--primary);font-size:.92rem}.abtl b{display:block}.abtl span:not(.yr){display:block;color:var(--muted);font-size:.93rem;line-height:1.45;margin-top:3px}
+.abaward{display:inline-block;font-style:normal;font-size:.75rem;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--amber-soft);color:#8A6400;margin-top:6px}
+.abph{display:grid;gap:12px}
+.abpub p{margin:0 0 10px;line-height:1.55}.abpub p:last-child{margin:0}
+.abcta{margin:40px 0 10px;background:#14203A;color:#fff;border-radius:20px;padding:30px 32px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.abcta h2{color:#fff;margin:0 0 6px}.abcta p{margin:0;color:#C7CEDD}.abcta .btn.ghost{background:#2A3854;color:#fff}
+@media (max-width:760px){.abhero{grid-template-columns:1fr;padding:22px;gap:18px}.abhero>img{width:150px;height:150px}.abstats{grid-template-columns:1fr 1fr}.ab2,.abtalks{grid-template-columns:1fr}.abstory{font-size:1rem}}
 .aitag{position:absolute;right:8px;bottom:8px;background:rgba(14,19,32,.72);color:#fff;font:600 11px/1.5 var(--sans);padding:1px 8px;border-radius:999px;pointer-events:none}
 .pic.sm .aitag{font-size:9px;right:5px;bottom:5px;padding:0 6px}
 .pic.photo img{display:block;width:100%;height:auto;aspect-ratio:1024/559;object-fit:cover}
@@ -607,7 +647,7 @@ function renderShell(){
   [["vHome","home"],["vStudent","unit"],["vBeyond","beyond"],["vShop","shop"],["vVoices","voices"],["vTeacher","teacher"]].forEach(([id,v])=>$("#"+id).setAttribute("aria-pressed",S.view===v));
   if(S.view==="explore")$("#vBeyond").setAttribute("aria-pressed","true");
   if(S.view==="story")$("#vShop").setAttribute("aria-pressed","true");
-  const wide=S.view==="home"||S.view==="grades"||S.view==="glossary"||S.view==="shop"||S.view==="voices"||S.view==="unit"||S.view==="skill"||S.view==="beyond"||S.view==="explore"||S.view==="teacher"||S.view==="thinkers"||S.view==="story";
+  const wide=S.view==="home"||S.view==="grades"||S.view==="glossary"||S.view==="shop"||S.view==="voices"||S.view==="unit"||S.view==="skill"||S.view==="beyond"||S.view==="explore"||S.view==="teacher"||S.view==="thinkers"||S.view==="story"||S.view==="about";
   if(S.view==="skill"||S.view==="grades")$("#vStudent").setAttribute("aria-pressed","true");
   if(S.view==="student")$("#vStudent").setAttribute("aria-pressed","true");
   $("#toUnit").textContent="← "+(S.lang==="fr"?"Plan de l'unité":"Unit map"); $("#shell").classList.toggle("wide",wide); document.querySelector(".rail").hidden=wide;
@@ -692,7 +732,7 @@ function betaDecorate(){
     else{el.classList.add("is-locked");el.insertAdjacentHTML("beforeend",`<span class="lockchip">${chip}</span>`);}});
   document.querySelectorAll("[data-tg]").forEach(el=>{if(betaLockedLesson(el.dataset.tg))el.classList.add("is-locked");});
   document.querySelectorAll("[data-explore]").forEach(el=>{if(betaLockedExplore(el.dataset.explore)&&!el.classList.contains("is-locked")){el.classList.add("is-locked");el.insertAdjacentHTML("afterend",`<span class="lockchip">${L({en:"Coming soon",fr:"Bientôt"})}</span>`);}});
-  const d=document.getElementById("demoNote"); if(d){d.innerHTML=esc(L({en:"Pilot version. Your answers are saved only on this device. Visits are counted anonymously, without cookies.",fr:"Version pilote. Tes réponses sont enregistrées uniquement sur cet appareil. Les visites sont comptées anonymement, sans cookies."}))+` · <a href="#" id="credLink" style="color:inherit;text-decoration:underline">${L({en:"Credits and licences",fr:"Crédits et licences"})}</a>`;$("#credLink").onclick=e=>{e.preventDefault();openCredits();};}
+  const d=document.getElementById("demoNote"); if(d){d.innerHTML=esc(L({en:"Pilot version. Your answers are saved only on this device. Visits are counted anonymously, without cookies.",fr:"Version pilote. Tes réponses sont enregistrées uniquement sur cet appareil. Les visites sont comptées anonymement, sans cookies."}))+` · <a href="#" id="credLink" style="color:inherit;text-decoration:underline">${L({en:"Credits and licences",fr:"Crédits et licences"})}</a> · <a href="#" id="aboutLink" style="color:inherit;text-decoration:underline">${L({en:"About the founder",fr:"À propos de la fondatrice"})}</a>`;$("#credLink").onclick=e=>{e.preventDefault();openCredits();};$("#aboutLink").onclick=e=>{e.preventDefault();go("about");};}
 }
 function go(v){if(BETA.on&&v==="voices"){waitlistModal("voices");return;}S.view=v;save();render();window.scrollTo({top:0,behavior:"smooth"});}
 $("#vHome").onclick=()=>go("home");
@@ -728,7 +768,7 @@ window.addEventListener("popstate",e=>{const st=e.state&&e.state.st;if(!st)retur
 try{new MutationObserver(()=>{document.querySelectorAll('.tbl:not([tabindex]),pre.code:not([tabindex])').forEach(e=>{e.tabIndex=0;});}).observe(document.body,{childList:true,subtree:true});}catch(e){}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-jump]");if(!b)return;const t=document.getElementById(b.dataset.jump);if(t){t.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});}});
 function render(){ render0(); betaDecorate(); trackView(); maybeNudge(); const sl=document.getElementById("vSearchL");if(sl)sl.textContent=L({en:"Search",fr:"Rechercher"}); navRecord(); }
-function trackView(){try{if(S.view==="student")gcOnce("lesson/"+(S.lesson||"L3")+"/step-"+((S.step||0)+1),"Lesson step reached");else if(["grades","glossary","beyond","thinkers","shop","teacher","story","explore"].includes(S.view))gcOnce("view/"+S.view+(S.view==="story"?"/"+S.storyId:S.view==="explore"?"/"+S.explore:""),"Section opened");}catch(e){}}
+function trackView(){try{if(S.view==="student")gcOnce("lesson/"+(S.lesson||"L3")+"/step-"+((S.step||0)+1),"Lesson step reached");else if(["grades","glossary","beyond","thinkers","shop","teacher","story","explore","about"].includes(S.view))gcOnce("view/"+S.view+(S.view==="story"?"/"+S.storyId:S.view==="explore"?"/"+S.explore:""),"Section opened");}catch(e){}}
 let nudgeTimer=null;
 function maybeNudge(){
   if(!BETA.on||BETA.expert||S.joined||S.nudged||nudgeTimer||document.getElementById("nudge"))return;
@@ -758,6 +798,7 @@ function render0(){
   if(S.view==="thinkers") return renderThinkers();
   if(S.view==="story") return renderStory();
   if(S.view==="explore") return renderExplore();
+  if(S.view==="about") return renderAbout();
   ((S.lesson&&S.lesson!=="L3"&&LESSONS[S.lesson])?LESSONS[S.lesson].steps:[hook,question,investigate,model,make,reflect])[S.step]();
 }
 
@@ -1515,7 +1556,7 @@ function renderHome(){
      h:tx("A call for philosophical questions inside physics","Un appel à des questions philosophiques en physique"),
      p:tx("In a column in the daily Al-Rai, Dr. Ayoub Abudia proposes adding philosophical questions to Jordan's national physics curricula.","Dans une chronique du quotidien Al-Rai, le Dr Ayoub Abudia propose d'ajouter des questions philosophiques aux programmes nationaux de physique en Jordanie."),
      src:[["Al-Rai","https://alrai.com/article/10832428"]]},
-    {yr:"2026",cty:tx("Lebanon","Liban"),kind:tx("Law","Décret"),
+    {yr:"2026",cty:tx("Lebanon","Liban"),kind:tx("Law · Decree 3445","Décret n° 3445"),
      h:tx("Critical thinking and inquiry become required","La pensée critique et l'investigation deviennent obligatoires"),
      p:tx("Decree No. 3445 (July 2026) adopts a curriculum built on competencies, including critical thinking and scientific inquiry. In 2022, Al-Akhbar was already calling for philosophy for children in Lebanon.","Le décret n° 3445 (juillet 2026) adopte un programme fondé sur les compétences, dont la pensée critique et l'investigation scientifique. Dès 2022, Al-Akhbar plaidait pour la philosophie pour enfants au Liban."),
      src:[["MTV Lebanon","https://www.mtv.com.lb/news/1723376"],["Al-Akhbar","https://www.al-akhbar.com/Opinion/345708"]]}
@@ -1542,15 +1583,109 @@ function renderHome(){
   </section>
   <section class="sec">
     <span class="kicker">${tx("Why now","Pourquoi maintenant")}</span>
-    <h2>${tx("The region is asking for thinking, not memorising","La région demande de penser, pas de mémoriser")}</h2>
-    <div class="signals">${sig.map(s=>`<article class="signal"><span class="chip kind">${s.kind}</span><span class="yr">${s.yr}</span><span class="cty">${s.cty}</span><h3>${s.h}</h3><p>${s.p}</p><div class="src">${s.src.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n} ↗</a>`).join("")}</div></article>`).join("")}</div>
+    <h2>${tx("The region is moving from memorising to thinking","La région passe de la mémorisation à la réflexion")}</h2>
+    <p class="muted" style="margin:0 0 8px">${tx("Three steps in six years, ending with a law in Lebanon.","Trois étapes en six ans, jusqu'à un décret au Liban.")}</p>
+    <ol class="wtl">${sig.map((s,i)=>`<li class="${i===sig.length-1?"now":""}"><span class="wdot">${s.yr}</span><span class="cty">${s.cty}</span><span class="chip kind">${s.kind}</span><h3>${s.h}</h3><div class="src">${s.src.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n} ↗</a>`).join(" · ")}</div></li>`).join("")}</ol>
+    <p class="wend"><span aria-hidden="true">→</span><span>${tx("Schools now <b>must</b> teach critical thinking and inquiry. <b>Sabab</b> gives physics teachers a ready way to do it.","Les écoles <b>doivent</b> désormais enseigner la pensée critique et l'investigation. <b>Sabab</b> donne aux enseignants de physique un moyen prêt à l'emploi pour le faire.")}</span></p>
+    <div class="signals" hidden>${sig.map(s=>`<article class="signal"><span class="chip kind">${s.kind}</span><span class="yr">${s.yr}</span><span class="cty">${s.cty}</span><h3>${s.h}</h3><p>${s.p}</p><div class="src">${s.src.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n} ↗</a>`).join("")}</div></article>`).join("")}</div>
+  </section>
+  <section class="sec">
+    <span class="kicker">${tx("Who is behind Sabab","Qui est derrière Sabab")}</span>
+    <div class="dirband"><img src="assets/zeina-portrait.jpg" alt="${tx("Portrait of Zeina Fakhri","Portrait de Zeina Fakhri")}" loading="lazy"><div>
+      <h3>Zeina Fakhri</h3>
+      <p class="muted dtitle">${tx("Founder and director of Sabab","Fondatrice et directrice de Sabab")}<br>${tx("PhD candidate","Doctorante")} · <b>Université Laval</b> (Canada) ${tx("and","et")} <b>${tx("Lebanese University","Université libanaise")}</b></p>
+      <blockquote>${tx("“My wish is simple: that students see physics differently, think more deeply, and connect it to their own lives.”","« Mon souhait est simple : que les élèves voient la physique autrement, pensent plus profondément, et la relient à leur propre vie. »")}</blockquote>
+      <button class="linkbtn" id="hAbout">${tx("More about me","En savoir plus")} →</button>
+    </div></div>
   </section>
   ${waitlistHTML(tx)}`;
+  $("#hAbout").onclick=()=>{gcEvent("about/from-home");go("about");};
   $("#hTry").onclick=()=>openLesson(BETA.on?"L3":"L1",0);
   $("#hPio").onclick=()=>{gcEvent("pioneer/cta-hero");goWaitlist();};
   bindRole();
   document.querySelectorAll(".tile").forEach(t=>t.onclick=()=>{const g=t.dataset.go;if(g==="lab"){S.step=4;go("student");}else go(g);});
   $("#rmTry").onclick=()=>{gcEvent("roadmap/try");openLesson(BETA.on?"L3":"L1",0);};
+}
+
+/* ================= ABOUT THE FOUNDER ================= */
+function renderAbout(){
+  const tx=(en,fr)=>S.lang==="fr"?fr:en;
+  const fig=(src,cap,h,pos)=>`<figure class="abfig"><img src="${src}" alt="${cap}" loading="lazy" style="height:${h}px;object-position:${pos||"center"}"><figcaption>${cap}</figcaption></figure>`;
+  const talks=[
+    [tx("Nov 2026","nov. 2026"),tx("RINPP · UNESCO House, Paris","RINPP · Maison de l'UNESCO, Paris"),tx("Meeting epistemic otherness in physics class: from philosophical dialogue to a new relationship with knowledge","Rencontrer l'altérité épistémique en classe de physique : du dialogue philosophique à la transformation du rapport au savoir"),""],
+    [tx("May 2026","mai 2026"),tx("93rd ACFAS Congress · Trois-Rivières","93ᵉ Congrès de l'Acfas · Trois-Rivières"),tx("Arduino programming in physics: computational thinking and building physics concepts (with Wael Chmaisani)","La programmation Arduino en physique : pensée computationnelle et construction des concepts physiques (avec Wael Chmaisani)"),""],
+    [tx("May 2026","mai 2026"),tx("93rd ACFAS Congress · Trois-Rivières","93ᵉ Congrès de l'Acfas · Trois-Rivières"),tx("When assessment does not do justice to learning: a study of the Research and Thinking Techniques course","Quand l'évaluation ne rend pas justice aux apprentissages : une étude du cours Techniques de recherche et de pensée"),""],
+    [tx("Mar 2026","mars 2026"),tx("Education Research Day · Université Laval","Journée de la recherche en éducation · Université Laval"),tx("Integrating philosophical dialogue into secondary physics classes (poster)","Intégration du dialogue philosophique en classe de physique au secondaire (affiche)"),tx("Best PhD poster award","Prix de la meilleure affiche au doctorat")]
+  ];
+  $("#main").innerHTML=`
+  <section class="abhero">
+    <img src="assets/zeina-portrait.jpg" alt="${tx("Portrait of Zeina Fakhri","Portrait de Zeina Fakhri")}">
+    <div>
+      <h1>Zeina Fakhri</h1>
+      <p class="muted abrole">${tx("Founder and director of Sabab","Fondatrice et directrice de Sabab")}<br>${tx("PhD candidate in didactics","Doctorante en didactique")} · <b>Université Laval</b> (Canada) ${tx("and","et")} <b>${tx("Lebanese University","Université libanaise")}</b></p>
+      <div class="abstory">${tx(
+        "Ever since I was a student, I have seen physics differently, and never separate from philosophy. I used to ask myself: <i>what is a force, if we cannot see it? And if forces act on matter, could there also be forces on the spiritual level?</i> As a teacher, I tried to bring physics closer to real life and to push my students to think beyond applying a formula. But time, the curriculum and official exams often stood in the way. That is why I began my doctoral research, and Sabab is where both of my PhDs become practice. <b>My wish is simple: that students see physics differently, think more deeply, and connect it to their own lives.</b>",
+        "Depuis que j'étais élève, j'ai vu la physique autrement, et jamais séparée de la philosophie. Je me demandais : <i>qu'est-ce qu'une force, si on ne peut pas la voir ? Et si des forces agissent sur la matière, existe-t-il aussi des forces sur le plan spirituel ?</i> Devenue enseignante, j'ai cherché à rapprocher la physique de la vie réelle et à amener mes élèves à penser au-delà de l'application d'une formule. Mais le temps, le programme et les examens officiels s'y opposaient souvent. C'est ce qui m'a menée vers la recherche doctorale, et Sabab est l'endroit où mes deux doctorats deviennent pratique. <b>Mon souhait est simple : que les élèves voient la physique autrement, pensent plus profondément, et la relient à leur propre vie.</b>")}</div>
+      <div class="row"><a class="btn" href="https://www.linkedin.com/in/zeina-fakhri-973286253/" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn ghost" href="mailto:zeina.fakhri.1@ulaval.ca">${tx("Contact","Contact")}</a></div>
+    </div>
+  </section>
+  <div class="abstats">
+    <div><b>17</b><span>${tx("years teaching secondary physics","ans d'enseignement de la physique au secondaire")}</span></div>
+    <div><b>2</b><span>${tx("PhDs in progress, Canada and Lebanon","doctorats en cours, Canada et Liban")}</span></div>
+    <div><b>4</b><span>${tx("conference talks and posters","communications et affiches")}</span></div>
+    <div><b>2</b><span>${tx("peer-reviewed articles","articles évalués par les pairs")}</span></div>
+  </div>
+
+  <section class="sec">
+    <span class="kicker">${tx("From the classroom","En classe")}</span>
+    <h2>${tx("Seventeen years with students","Dix-sept ans avec les élèves")}</h2>
+    <div class="ab2">
+      <div class="card"><h3>${tx("Physics teacher, 2008–2025","Enseignante de physique, 2008–2025")}</h3><p class="muted">${tx("I taught secondary physics in French and English, ran my school's physics lab, and marked official exams for the Ministry of Education (2015–2017).","J'ai enseigné la physique au secondaire en français et en anglais, géré le laboratoire de physique de mon école et corrigé les examens officiels pour le ministère de l'Éducation (2015–2017).")}</p></div>
+      <div class="card"><h3>${tx("STEAM and robotics","STEAM et robotique")}</h3><p class="muted">${tx("I created my school's STEAM lab (2025) and lead an EU-funded TLIF project. My students won 1st place in the national Innovation competition (2024–25), and I coached robotics teams (FIRST LEGO League, National Robotics Competition).","J'ai créé le laboratoire STEAM de mon école (2025) et je dirige un projet TLIF financé par l'Union européenne. Mes élèves ont remporté la 1re place du concours national Innovation (2024–2025), et j'ai encadré des équipes de robotique (FIRST LEGO League, National Robotics Competition).")}</p></div>
+    </div>
+    <div class="ab2" style="margin-top:14px">
+      ${fig("assets/about-steam-design.jpg",tx("Presenting my group's STEAM lesson design · AUB STEAM Education Bootcamp, May 2025","Présentation de la conception STEAM de mon groupe · STEAM Education Bootcamp de l'AUB, mai 2025"),260,"center 40%")}
+      ${fig("assets/about-steam-model.jpg",tx("A model we built at the AUB bootcamp","Un modèle construit pendant le bootcamp de l'AUB"),260)}
+    </div>
+  </section>
+
+  <section class="sec">
+    <span class="kicker">${tx("Research","Recherche")}</span>
+    <h2>${tx("Two doctoral projects, one question: how do students learn to think?","Deux projets doctoraux, une question : comment les élèves apprennent-ils à penser ?")}</h2>
+    <div class="ab2">
+      <div class="card"><span class="abuni">Université Laval · ${tx("since 2025","depuis 2025")}</span><h3>${tx("Integrating philosophical dialogue into secondary physics classes, for a fuller use of critical thinking","Intégration du dialogue philosophique en classe de physique au secondaire : pour une mobilisation plus complète de la pensée critique")}</h3><p class="muted">${tx("Supervisor","Direction")} : Mathieu Gagnon · ${tx("Co-supervisor","Codirection")} : Audrey Groleau</p>
+        <div class="abexam"><img src="assets/about-exam1.jpg" alt="${tx("Zeina Fakhri at her doctoral exam","Zeina Fakhri à son examen de doctorat")}" loading="lazy"><div><span class="abok">✓ ${tx("Passed · grade A","Réussi · note A")}</span><b>${tx("Doctoral exam 1 · June 2026","Examen de doctorat 1 · juin 2026")}</b><span class="muted">${tx("Oral presentation rated excellent by the jury","Présentation orale jugée excellente par le jury")}</span></div></div></div>
+      <div class="card"><span class="abuni">${tx("Lebanese University","Université libanaise")} · ${tx("since 2025","depuis 2025")}</span><h3>${tx("A STEAM-based teaching sequence in physics to support critical thinking, in Lebanese secondary schools","Une séquence d'enseignement en physique selon l'approche STEAM pour soutenir la pensée critique, au secondaire libanais")}</h3><p class="muted">${tx("Design-based research","Recherche orientée par la conception")}</p></div>
+    </div>
+    <p class="muted" style="margin:10px 2px 0;font-size:.92rem">${tx("Member of Collectif d.phi (Université Laval), CRIFPE, the Centre de recherche interuniversitaire en didactiques, and ACFAS.","Membre du Collectif d.phi (Université Laval), du CRIFPE, du Centre de recherche interuniversitaire en didactiques et de l'Acfas.")}</p>
+  </section>
+
+  <section class="sec">
+    <span class="kicker">${tx("Talks and conferences","Communications")}</span>
+    <h2>${tx("Sharing the work","Partager le travail")}</h2>
+    <div class="abtalks">
+      <ol class="abtl">${talks.map(t=>`<li><span class="yr">${t[0]}</span><div><b>${t[1]}</b><span>${t[2]}</span>${t[3]?`<em class="abaward">${t[3]}</em>`:""}</div></li>`).join("")}</ol>
+      <div class="abph">
+        ${fig("assets/about-poster.jpg",tx("With my award-winning poster · Université Laval, March 2026","Avec mon affiche primée · Université Laval, mars 2026"),300,"center 25%")}
+        ${fig("assets/about-poster-talk.jpg",tx("Discussing the poster with a visitor","Échange avec une visiteuse devant l'affiche"),180,"center 40%")}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <span class="kicker">${tx("Publications","Publications")}</span>
+    <div class="card abpub">
+      <p><b>Fakhri, Z. (2024).</b> La relation entre la matière « Techniques de recherche et de pensée » et les compétences de pensée créative chez les élèves du secondaire. <i>Journal Index of Exploratory Studies</i>, 15(3), 142–165.</p>
+      <p><b>Fakhri, Z. ${tx("and","et")} Nazar, A. (2024).</b> La théorie des intelligences multiples : une lecture critique. <i>Esteghrab</i>, 34, 64–89.</p>
+    </div>
+  </section>
+
+  <section class="abcta">
+    <div><h2>${tx("See it in a real lesson","Voyez-le dans une vraie leçon")}</h2><p>${tx("Try Sabab with your class, or join the teacher pilot.","Essayez Sabab avec votre classe, ou rejoignez le pilote enseignants.")}</p></div>
+    <div class="row"><button class="btn" id="abTry">${tx("Try a free lesson","Essayer une leçon gratuite")} →</button><button class="btn ghost" id="abPilot">${tx("Join the teacher pilot","Rejoindre le pilote enseignants")}</button></div>
+  </section>`;
+  $("#abTry").onclick=()=>{gcEvent("about/try");openLesson(BETA.on?"L3":"L1",0);};
+  $("#abPilot").onclick=()=>{gcEvent("about/pilot");goWaitlist();};
 }
 
 /* ================= LIBRARY / SHOP ================= */

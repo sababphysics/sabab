@@ -760,14 +760,20 @@ function disc(ar){return `<div class="disc"><span class="lbl">${L(T.discuss)}</s
 let stopAnim=null;
 /* Browser back/forward: each change of page or lesson step becomes a history entry. */
 let navFromPop=false;
-function navSnap(){return {view:S.view,lesson:S.lesson,step:S.step,tLesson:S.tLesson,explore:S.explore};}
-function navKey(){const n=navSnap();return [n.view,n.lesson,n.step,n.tLesson||"",n.explore||""].join("|");}
-function navRecord(){if(navFromPop)return;try{const k=navKey(),h=history.state;if(!h||!h.sabab)history.replaceState({sabab:k,st:navSnap()},"");else if(h.sabab!==k)history.pushState({sabab:k,st:navSnap()},"");}catch(e){}}
+function navSnap(){return {view:S.view,lesson:S.lesson,step:S.step,tLesson:S.tLesson,explore:S.explore,storyId:S.storyId};}
+function navKey(){const n=navSnap();return [n.view,n.lesson,n.step,n.tLesson||"",n.explore||"",n.storyId||""].join("|");}
+function navUrl(){const q=new URLSearchParams();if(S.view&&S.view!=="home"){q.set("p",S.view);if(S.view==="student"){q.set("l",S.lesson||"L3");q.set("s",S.step||0);}if(S.view==="teacher"&&S.tLesson)q.set("t",S.tLesson);if(S.view==="explore"&&S.explore)q.set("x",S.explore);if(S.view==="story"&&S.storyId)q.set("id",S.storyId);}const s=q.toString();return location.pathname+(s?"?"+s:"");}
+let ntSnap=null,ntFrom="";
+function ntArm(){ntSnap=JSON.stringify(S);ntFrom=navUrl();setTimeout(()=>{ntSnap=null;},0);}
+function ntTarget(e){const b=e.target.closest&&e.target.closest("button,a,[data-go],[data-open],.tile");if(!b||b.closest("form,.modal,dialog"))return null;if(b.tagName==="A"&&b.getAttribute("href")&&b.getAttribute("href")!=="#")return null;return b;}
+document.addEventListener("click",e=>{if(!(e.ctrlKey||e.metaKey))return;if(!ntTarget(e))return;ntArm();},true);
+document.addEventListener("auxclick",e=>{if(e.button!==1)return;const b=ntTarget(e);if(!b)return;e.preventDefault();ntArm();b.click();},true);
+function navRecord(){if(navFromPop)return;try{const k=navKey(),h=history.state,u=navUrl()+location.hash;if(!h||!h.sabab)history.replaceState({sabab:k,st:navSnap()},"",u);else if(h.sabab!==k)history.pushState({sabab:k,st:navSnap()},"",u);}catch(e){}}
 window.addEventListener("popstate",e=>{const st=e.state&&e.state.st;if(!st)return;if(st.lesson&&st.lesson!==S.lesson&&!betaLockedLesson(st.lesson)){S.prog=S.prog||{};S.prog[S.lesson||"L3"]={step:S.step,done:S.done};const p=S.prog[st.lesson]||{step:0,done:[]};S.done=p.done.slice();}Object.assign(S,st);save();navFromPop=true;try{render();}finally{navFromPop=false;}window.scrollTo(0,0);});
 /* a11y: scrollable tables and code blocks can be reached and scrolled with the keyboard */
 try{new MutationObserver(()=>{document.querySelectorAll('.tbl:not([tabindex]),pre.code:not([tabindex])').forEach(e=>{e.tabIndex=0;});}).observe(document.body,{childList:true,subtree:true});}catch(e){}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-jump]");if(!b)return;const t=document.getElementById(b.dataset.jump);if(t){t.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});}});
-function render(){ render0(); betaDecorate(); trackView(); maybeNudge(); const sl=document.getElementById("vSearchL");if(sl)sl.textContent=L({en:"Search",fr:"Rechercher"}); navRecord(); }
+function render(){ if(ntSnap){const u=navUrl();if(u!==ntFrom){const back=JSON.parse(ntSnap);ntSnap=null;Object.keys(S).forEach(k=>delete S[k]);Object.assign(S,back);save();window.open(u,"_blank","noopener");return;}ntSnap=null;} render0(); betaDecorate(); trackView(); maybeNudge(); const sl=document.getElementById("vSearchL");if(sl)sl.textContent=L({en:"Search",fr:"Rechercher"}); navRecord(); }
 function trackView(){try{if(S.view==="student")gcOnce("lesson/"+(S.lesson||"L3")+"/step-"+((S.step||0)+1),"Lesson step reached");else if(["grades","glossary","beyond","thinkers","shop","teacher","story","explore","about"].includes(S.view))gcOnce("view/"+S.view+(S.view==="story"?"/"+S.storyId:S.view==="explore"?"/"+S.explore:""),"Section opened");}catch(e){}}
 let nudgeTimer=null;
 function maybeNudge(){
@@ -1653,9 +1659,8 @@ function renderAbout(){
     <span class="kicker">${tx("Research","Recherche")}</span>
     <h2>${tx("Two doctoral projects, one question: how do students learn to think?","Deux projets doctoraux, une question : comment les élèves apprennent-ils à penser ?")}</h2>
     <div class="ab2">
-      <div class="card"><span class="abuni">Université Laval · ${tx("since 2025","depuis 2025")}</span><h3>${tx("Integrating philosophical dialogue into secondary physics classes, for a fuller use of critical thinking","Intégration du dialogue philosophique en classe de physique au secondaire : pour une mobilisation plus complète de la pensée critique")}</h3><p class="muted">${tx("Supervisor","Direction")} : Mathieu Gagnon · ${tx("Co-supervisor","Codirection")} : Audrey Groleau</p>
-        <div class="abexam"><img src="assets/about-exam1.jpg" alt="${tx("Zeina Fakhri at her doctoral exam","Zeina Fakhri à son examen de doctorat")}" loading="lazy"><div><span class="abok">✓ ${tx("Passed · grade A","Réussi · note A")}</span><b>${tx("Doctoral exam 1 · June 2026","Examen de doctorat 1 · juin 2026")}</b><span class="muted">${tx("Oral presentation rated excellent by the jury","Présentation orale jugée excellente par le jury")}</span></div></div></div>
-      <div class="card"><span class="abuni">${tx("Lebanese University","Université libanaise")} · ${tx("since 2025","depuis 2025")}</span><h3>${tx("A STEAM-based teaching sequence in physics to support critical thinking, in Lebanese secondary schools","Une séquence d'enseignement en physique selon l'approche STEAM pour soutenir la pensée critique, au secondaire libanais")}</h3><p class="muted">${tx("Design-based research","Recherche orientée par la conception")}</p></div>
+      <div class="card"><span class="abuni">Université Laval · ${tx("since 2025","depuis 2025")}</span><h3>${tx("Integrating philosophical dialogue into secondary physics classes, for a fuller use of critical thinking","Intégration du dialogue philosophique en classe de physique au secondaire : pour une mobilisation plus complète de la pensée critique")}</h3><div class="abexam"><img src="assets/about-exam1.jpg" alt="${tx("Zeina Fakhri at her doctoral exam","Zeina Fakhri à son examen de doctorat")}" loading="lazy"><div><span class="abok">✓ ${tx("Passed · grade A","Réussi · note A")}</span><b>${tx("Doctoral exam 1 · June 2026","Examen de doctorat 1 · juin 2026")}</b><span class="muted">${tx("Oral presentation rated excellent by the jury","Présentation orale jugée excellente par le jury")}</span></div></div></div>
+      <div class="card"><span class="abuni">${tx("Lebanese University","Université libanaise")} · ${tx("since 2025","depuis 2025")}</span><h3>${tx("A STEAM-based teaching sequence in physics to support critical thinking, in Lebanese secondary schools","Une séquence d'enseignement en physique selon l'approche STEAM pour soutenir la pensée critique, au secondaire libanais")}</h3></div>
     </div>
     <p class="muted" style="margin:10px 2px 0;font-size:.92rem">${tx("Member of Collectif d.phi (Université Laval), CRIFPE, the Centre de recherche interuniversitaire en didactiques, and ACFAS.","Membre du Collectif d.phi (Université Laval), du CRIFPE, du Centre de recherche interuniversitaire en didactiques et de l'Acfas.")}</p>
   </section>
@@ -5968,6 +5973,12 @@ function renderGlossary(){
 }
 document.addEventListener("keydown",e=>{if(e.key==="/"&&!searchEl&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||"")&&!(document.activeElement&&document.activeElement.isContentEditable)){e.preventDefault();openSearch();}});
 (function(){const b=document.getElementById("vSearch");if(b)b.onclick=()=>openSearch();})();
+(function(){try{const q=new URLSearchParams(location.search),p=q.get("p");if(!p)return;
+  const OK=["home","grades","glossary","unit","skill","shop","voices","teacher","beyond","thinkers","story","explore","about","student"];if(!OK.includes(p))return;
+  if(p==="voices"&&BETA.on)return;
+  const l=q.get("l");if(p==="student"&&l&&l!==S.lesson){if(betaLockedLesson(l)||!(l==="L3"||LESSONS[l]))return;S.prog=S.prog||{};S.prog[S.lesson||"L3"]={step:S.step,done:S.done};const pr=S.prog[l]||{step:0,done:[]};S.lesson=l;S.step=pr.step;S.done=pr.done.slice();}
+  S.view=p;if(q.has("s")){const s=parseInt(q.get("s"),10);if(s>=0&&s<=5)S.step=s;}
+  if(q.get("t"))S.tLesson=q.get("t");if(q.get("x"))S.explore=q.get("x");if(q.get("id"))S.storyId=q.get("id");save();}catch(e){}})();
 
 render();
 })();
